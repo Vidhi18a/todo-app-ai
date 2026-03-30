@@ -1,0 +1,401 @@
+============================
+SKILL 1: GRILL-ME OUTPUT
+============================
+
+Purpose:
+To evaluate and improve the initial idea of the To-Do application.
+
+Prompt Used:
+Act like the grill-me skill.
+
+I want to build a To-Do App where users can:
+- Add tasks
+- Delete tasks
+- View tasks
+
+Ask me questions and suggest improvements.
+
+Output:
+
+Let's go. Your spec is three bullets: add, delete, view. Here's where I push back.
+
+Challenge 1: Deleting ≠ Completing
+
+Right now, the only way to "finish" a task is to delete it. That means you can never answer "what did I actually accomplish today?" Done and deleted are emotionally and functionally different actions. Did you ship the feature, or did you give up on it? Your app can't tell.
+
+Do you plan to distinguish task completion from deletion, or are they the same gesture?
+
+Challenge 2: A flat list has no opinion
+
+"Buy milk" and "file taxes by Friday" sit side by side with zero visual difference. No priority, no due date, no urgency signal. Your app shows you tasks but gives you no help deciding what to do next. That's not a productivity tool — that's a text file with extra steps.
+
+How does a user know what to work on first?
+
+Challenge 3: Where does the data live?
+
+Close the tab. Are the tasks still there? You haven't mentioned localStorage, a backend, or user accounts. A to-do app with no persistence isn't a tool — it's a demo that resets itself. This is the single most important technical decision in your entire spec and it's currently unaddressed.
+
+Have you thought about persistence at all?
+
+Challenge 4: No editing
+
+Users will mistype. Tasks will change scope. Right now the only fix is delete and re-add. That's friction that will make the app feel broken within the first five minutes of real use.
+
+Why is editing not on the list?
+
+Verdict:
+
+Your idea is a skeleton, not a product. Three things you must build before it's usable:
+
+- Completion state — a checkbox or "mark done," separate from delete. Archive completed tasks; don't destroy them.
+- Persistence — localStorage alone gets you 80% of the way for a personal tool. Ship this on day one.
+- Task editing — without it you'll feel it immediately and regret leaving it out.
+
+Two stretch goals worth adding once the basics work:
+- Due dates or priority flags (High / Medium / Low)
+- Filtering by status
+
+The core concept is fine. The gap is that "view tasks" is doing too much work — viewing should mean understanding what to do next.
+
+Key Learnings:
+- Need separate completion and delete actions
+- Need localStorage persistence
+- Need editing functionality
+- Consider adding priorities or filtering
+
+
+============================
+SKILL 2: WRITE-A-PRD OUTPUT
+============================
+
+Purpose:
+To create a structured Product Requirements Document (PRD) for the To-Do application.
+
+Prompt Used:
+Act like the write-a-prd skill.
+
+Create a PRD (Product Requirements Document) for a To-Do App with:
+- Add task
+- Delete task
+- View tasks
+- Mark task as completed
+- Edit task
+- Store tasks using localStorage
+
+Include:
+- Overview
+- Features
+- User flow
+- Requirements
+
+Output:
+
+Product Requirements Document — To-Do App  
+Version: 1.0  
+Status: Draft  
+
+Overview  
+A lightweight, browser-based task management app for individual users who need a simple, persistent way to capture, manage, and track personal tasks. No account required. No backend. Everything lives in the browser.  
+The goal is the smallest possible surface area that still feels like a real productivity tool — not a demo. That means persistence, completion state, and editing are treated as core, not stretch goals.  
+
+Target User  
+A single user managing personal tasks on one device. They want to open a tab, add what's on their mind, and close it — trusting the list will be there when they return. They are not managing projects, teams, or deadlines. They need clarity, not complexity.  
+
+Features  
+
+F1 — Add Task  
+Users can type a task description and submit it to the list. Submission is triggered by pressing Enter or clicking an Add button. Empty submissions are rejected silently. Tasks are added to the bottom of the active list.  
+
+F2 — View Tasks  
+All tasks are displayed in a single list, divided into two visual groups: active and completed. Active tasks appear first.  
+
+F3 — Delete Task  
+Users can permanently remove any task via a delete control.  
+
+F4 — Mark Task as Completed  
+Each task has a checkbox. Completed tasks move to a different section with visual styling.  
+
+F5 — Edit Task  
+Users can edit tasks inline and confirm changes easily.  
+
+F6 — Persist with localStorage  
+All tasks are saved in localStorage and restored on page load.  
+
+User Flow  
+
+First visit  
+User opens app → adds task → task appears → saved in localStorage  
+
+Returning visit  
+App loads → tasks restored → user continues  
+
+Completing a task  
+User checks checkbox → task moves to completed  
+
+Editing a task  
+User edits → saves → updates  
+
+Deleting a task  
+User deletes → removed instantly  
+
+Requirements  
+
+Functional Requirements  
+- User can add tasks  
+- Tasks cannot be empty  
+- Tasks are grouped (active/completed)  
+- User can mark tasks complete/incomplete  
+- User can edit tasks  
+- User can delete tasks  
+- Data persists in localStorage  
+
+Non-Functional Requirements  
+- No backend  
+- Works offline  
+- Fast performance  
+- Mobile friendly  
+
+Key Points:
+- Includes all core features
+- Uses localStorage
+- Clear structure
+- Ready for development
+
+============================
+SKILL 3: PRD-TO-ISSUES OUTPUT
+============================
+
+Purpose:
+To convert the PRD into structured GitHub issues for development workflow.
+
+Prompt Used:
+Act like the prd-to-issues skill.
+
+Convert my To-Do App PRD into GitHub issues.
+For each issue include:
+- Title
+- Description
+- Checklist
+
+Output:
+
+Issue #1 — Project Setup
+Set up the base project structure before any features are built.
+
+- Create index.html, style.css, app.js
+- Add a basic HTML skeleton with input field, add button, and task list
+- Link CSS and JS files properly
+- Verify the app loads in browser with no console errors
+
+
+Issue #2 — Add Task (FR-01, FR-02)
+Users can type a task and add it to the list.
+
+- Create input field and Add button
+- Handle Enter key and button click
+- Reject empty or whitespace input
+- Append task to active list
+- Clear input after adding
+
+
+Issue #3 — View Tasks (FR-03)
+Tasks are displayed in active and completed sections.
+
+- Create Active and Completed sections
+- Show active tasks first
+- Maintain order of tasks
+- Show empty state when no tasks exist
+
+
+Issue #4 — Delete Task (FR-07)
+Users can permanently delete tasks.
+
+- Add delete button to each task
+- Remove task on click
+- No confirmation needed
+- Update UI instantly
+
+
+Issue #5 — Mark Task as Completed (FR-04, FR-05)
+Users can mark tasks complete or incomplete.
+
+- Add checkbox to each task
+- Move task to completed section when checked
+- Apply strikethrough styling
+- Move back to active when unchecked
+
+
+Issue #6 — Edit Task (FR-06)
+Users can edit task text inline.
+
+- Enable inline editing on click
+- Save changes on Enter or blur
+- Cancel on Escape
+- Update UI immediately
+
+
+Issue #7 — Persist with localStorage (FR-08, FR-09)
+Tasks should persist after refresh.
+
+- Create task object structure (id, text, completed)
+- Save tasks in localStorage
+- Load tasks on page refresh
+- Handle empty localStorage case
+
+
+Issue #8 — Mobile Responsiveness (NFR-04)
+App should work on mobile screens.
+
+- Ensure layout works on small screens
+- Make buttons touch-friendly
+- Avoid horizontal scrolling
+
+
+Issue #9 — Offline Support (NFR-01, NFR-02)
+App should work without internet.
+
+- Remove dependency on external resources
+- Test app in offline mode
+
+============================
+SKILL 4: TDD OUTPUT
+============================
+
+Purpose:
+To define structured test cases for validating the functionality of the To-Do App using Test-Driven Development (TDD).
+
+Prompt Used:
+Act like the tdd skill.
+
+Write test cases for my To-Do App features:
+- Add task
+- Delete task
+- Mark task complete
+- Edit task
+- localStorage persistence
+
+Output:
+
+Test Cases — To-Do App
+
+Feature 1 — Add Task
+- Adds a task with valid text
+- New task defaults to not completed
+- Each task is assigned a unique id
+- Rejects empty string input
+- Rejects whitespace-only input
+- Appends task to the end of the list
+
+Feature 2 — Delete Task
+- Removes the correct task by id
+- Does not mutate the original array
+- Returns unchanged list if id does not exist
+- Returns empty list when last task is deleted
+
+Feature 3 — Mark Task as Completed
+- Marks an active task as completed
+- Allows toggling back to active state
+- Only affects the selected task
+- Does not remove task from list
+- Does not mutate original data
+
+Feature 4 — Edit Task
+- Updates the text of the correct task
+- Does not change completion status when editing
+- Does not affect other tasks
+- Rejects empty edits and keeps original text
+- Rejects whitespace-only edits
+- Does not mutate original array
+
+Feature 5 — localStorage Persistence
+- Saves tasks to localStorage
+- Loads tasks correctly from localStorage
+- Returns empty array when no data exists
+- Handles invalid JSON safely
+- Overwrites previous saved state correctly
+- Persists completed status correctly
+
+Assumed Function Signatures:
+- addTask(tasks, text)
+- deleteTask(tasks, id)
+- toggleComplete(tasks, id)
+- editTask(tasks, id, text)
+- saveTasks(tasks)
+- loadTasks()
+
+Key Points:
+- Covers all core features of the application
+- Includes edge case handling (empty input, invalid data)
+- Ensures data persistence using localStorage
+- Promotes reliable and testable code structure
+
+============================
+SKILL 5: IMPROVE-CODEBASE-ARCHITECTURE OUTPUT
+============================
+
+Purpose:
+To improve the structure, scalability, and maintainability of the To-Do App codebase.
+
+Prompt Used:
+Act like the improve-codebase-architecture skill.
+
+Suggest improvements for my To-Do App project using HTML, CSS, and JavaScript.
+
+Output:
+
+1. Improved Folder Structure
+Organize the project into separate folders for better maintainability:
+
+- index.html
+- css/
+  - base.css
+  - components.css
+  - layout.css
+- js/
+  - app.js (main entry point)
+  - store.js (state management + localStorage)
+  - tasks.js (pure functions: add, delete, edit, toggle)
+  - ui.js (DOM handling and event binding)
+- tests/
+  - tasks.test.js
+
+2. Separate State from DOM
+- Maintain a single state object in JavaScript
+- Treat the DOM as a view (not data source)
+- Update state first, then re-render UI
+
+3. Use Pure Functions
+- Functions like addTask, deleteTask, editTask should:
+  - Take input
+  - Return new data
+  - Not modify original data
+- No DOM or localStorage inside these functions
+
+4. Isolate DOM Logic
+- Handle all DOM operations in one file (ui.js)
+- Use event delegation instead of multiple event listeners
+- Improve performance and maintainability
+
+5. Improve localStorage Handling
+- Add try-catch for error handling
+- Handle invalid or missing data safely
+- Prevent app crashes
+
+6. Security Improvement (XSS Protection)
+- Escape user input before rendering
+- Prevent malicious code injection
+
+7. Use CSS Variables
+- Define colors and styles using CSS custom properties
+- Makes design consistent and easy to update
+
+8. Clean Entry Point (app.js)
+- Keep app.js simple and minimal
+- Only handle initialization and connections between modules
+
+Key Improvements:
+- Better file organization
+- Clear separation of concerns
+- Improved code readability
+- Easier testing and debugging
+- More scalable architecture
